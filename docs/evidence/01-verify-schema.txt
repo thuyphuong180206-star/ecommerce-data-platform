@@ -1,0 +1,179 @@
+=== 0. Database đang dùng ===
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+ current_database 
+------------------
+ ecommerce
+(1 row)
+
+=== 1. Schema core có đúng 6 bảng ===
+ table_count 
+-------------
+           6
+(1 row)
+
+ table_name  
+-------------
+ categories
+ customers
+ order_items
+ orders
+ payments
+ products
+(6 rows)
+
+=== 2. Khóa chính (PK) của từng bảng ===
+ table_name  |   pk_column   
+-------------+---------------
+ categories  | category_id
+ customers   | customer_id
+ order_items | order_item_id
+ orders      | order_id
+ payments    | payment_id
+ products    | product_id
+(6 rows)
+
+=== 3. Quan hệ khóa ngoại (FK): bảng con -> bảng cha ===
+   child_table    |  fk_column  |  parent_table   
+------------------+-------------+-----------------
+ core.products    | category_id | core.categories
+ core.orders      | customer_id | core.customers
+ core.order_items | order_id    | core.orders
+ core.order_items | product_id  | core.products
+ core.payments    | order_id    | core.orders
+(5 rows)
+
+=== 4. Số constraint CHECK / UNIQUE / index ===
+    table_name    | check_count | unique_count 
+------------------+-------------+--------------
+ core.categories  |           1 |            1
+ core.customers   |           3 |            1
+ core.products    |           4 |            0
+ core.orders      |           9 |            0
+ core.order_items |           5 |            1
+ core.payments    |           5 |            0
+(6 rows)
+
+  tablename  |          indexname           
+-------------+------------------------------
+ categories  | categories_category_name_key
+ categories  | categories_pkey
+ customers   | customers_email_key
+ customers   | customers_pkey
+ customers   | idx_customers_updated_at
+ order_items | idx_order_items_order_id
+ order_items | idx_order_items_product_id
+ order_items | order_items_pkey
+ order_items | uq_items_order_product
+ orders      | idx_orders_customer_id
+ orders      | idx_orders_order_date
+ orders      | idx_orders_status
+ orders      | idx_orders_updated_at
+ orders      | orders_pkey
+ payments    | idx_payments_order_id
+ payments    | idx_payments_payment_date
+ payments    | idx_payments_updated_at
+ payments    | payments_pkey
+ products    | idx_products_category_id
+ products    | idx_products_updated_at
+ products    | products_pkey
+(21 rows)
+
+=== 5. Test: bản ghi hợp lệ được nhận, bản ghi sai bị constraint từ chối ===
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+    tbl    | count 
+-----------+-------
+ customers |     1
+ orders    |     1
+ payments  |     1
+(3 rows)
+
+CREATE FUNCTION
+psql:/tmp/sql/student/01_verify.sql:85: NOTICE:  PASS  [quantity <= 0] bị chặn: new row for relation "order_items" violates check constraint "order_items_quantity_check"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:89: NOTICE:  PASS  [amount âm] bị chặn: new row for relation "payments" violates check constraint "payments_amount_check"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:93: NOTICE:  PASS  [giá sản phẩm âm] bị chặn: new row for relation "products" violates check constraint "products_unit_price_check"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:97: NOTICE:  PASS  [order status sai enum] bị chặn: new row for relation "orders" violates check constraint "orders_status_check"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:101: NOTICE:  PASS  [discount > gross] bị chặn: new row for relation "orders" violates check constraint "chk_orders_discount_le_gross"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:105: NOTICE:  PASS  [FK: customer không tồn tại] bị chặn: insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:109: NOTICE:  PASS  [FK: payment cho order không tồn tại] bị chặn: insert or update on table "payments" violates foreign key constraint "payments_order_id_fkey"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:113: NOTICE:  PASS  [email trùng] bị chặn: duplicate key value violates unique constraint "customers_email_key"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:117: NOTICE:  PASS  [email sai định dạng] bị chặn: new row for relation "customers" violates check constraint "customers_email_check"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:121: NOTICE:  PASS  [ID sai định dạng] bị chặn: new row for relation "customers" violates check constraint "customers_customer_id_check"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:125: NOTICE:  PASS  [Bonus: order_date ở tương lai] bị chặn: new row for relation "orders" violates check constraint "chk_orders_order_date_not_future"
+ expect_reject 
+---------------
+ 
+(1 row)
+
+psql:/tmp/sql/student/01_verify.sql:129: NOTICE:  PASS  [Bonus: payment_date < order_date] bị chặn: payment_date (2026-10-01 03:00:00+00) must be >= order_date (2026-11-01 03:00:00+00) for order ORD000001
+ expect_reject 
+---------------
+ 
+(1 row)
+
+ROLLBACK
+=== 6. Sau ROLLBACK, các bảng vẫn trống ===
+ customers_after_rollback 
+--------------------------
+                        0
+(1 row)
+

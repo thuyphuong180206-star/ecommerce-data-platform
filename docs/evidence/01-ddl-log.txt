@@ -1,0 +1,29 @@
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+psql:/tmp/sql/student/01_create_oltp.sql:185: NOTICE:  constraint "chk_orders_order_date_not_future" of relation "orders" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+psql:/tmp/sql/student/01_create_oltp.sql:190: NOTICE:  constraint "chk_payments_date_not_future" of relation "payments" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+CREATE FUNCTION
+psql:/tmp/sql/student/01_create_oltp.sql:210: NOTICE:  trigger "trg_payments_check_date" for relation "core.payments" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER

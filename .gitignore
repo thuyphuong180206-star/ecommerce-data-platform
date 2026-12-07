@@ -1,0 +1,25 @@
+# Bí mật / cấu hình máy
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Log và dữ liệu sinh ra khi chạy
+logs/
+data/raw/
+data/reject/
+
+# PostgreSQL / Docker data cục bộ
+pgdata/
+*.dump
+*.backup
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
