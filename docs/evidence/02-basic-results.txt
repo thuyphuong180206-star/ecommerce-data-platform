@@ -1,0 +1,39 @@
+# BTVN buổi 2 – Phần 1.1: Q1–Q5 (3 dòng đầu + row count)
+# Chạy: sql/student/02_exercises_basic.sql trên container ecommerce-postgres (PostgreSQL 16)
+
+-- Q1: SELECT with filtering (order_total > 100)
+ order_id  | customer_id |       order_date       | total_amount |  status   
+-----------+-------------+------------------------+--------------+-----------
+ ORD000019 | CUS000711   | 2026-01-01 01:31:00+00 |  26691000.00 | shipped
+ ORD004497 | CUS000989   | 2026-01-01 01:31:00+00 |   6798000.00 | completed
+(5000 rows)
+
+-- Q2: NULL handling (customers chưa có order)
+ customer_id |    full_name     |        email         
+-------------+------------------+----------------------
+ CUS000048   | Kelly York       | user0048@example.com
+ CUS000282   | Joseph Snyder    | user0282@example.com
+ CUS000500   | Renee Warren     | user0500@example.com
+
+(6 rows)
+
+-- Q3: ORDER BY top 10 customers theo tổng chi tiêu
+ customer_id |    full_name    | total_spent  
+-------------+-----------------+--------------
+ CUS000575   | Jessica Marquez | 209701000.00
+ CUS000304   | Roberto Moon    | 191320000.00
+ CUS000852   | Alfred Hubbard  | 187823500.00
+(10 rows)
+
+-- Q4: COUNT(DISTINCT customer_id)
+ customers_with_orders 
+-----------------------
+                   994
+(1 row)
+
+-- Q5: 5 orders mới nhất
+ order_id  | customer_id |       order_date       | total_amount |  status   
+-----------+-------------+------------------------+--------------+-----------
+ ORD000412 | CUS000573   | 2026-06-29 15:51:00+00 |  11847000.00 | completed
+ ORD001049 | CUS000336   | 2026-06-29 15:38:00+00 |  17109000.00 | completed
+(5 rows)

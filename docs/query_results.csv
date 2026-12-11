@@ -1,0 +1,22 @@
+table,key,revenue,orders
+monthly_revenue,2026-01,8231711000.00,654
+monthly_revenue,2026-02,7058655000.00,590
+monthly_revenue,2026-03,8998721500.00,712
+monthly_revenue,2026-04,7801828500.00,623
+monthly_revenue,2026-05,8230727000.00,675
+monthly_revenue,2026-06,7756301000.00,626
+category_revenue,Skincare,4776238500.00,
+category_revenue,Kitchen,4192039000.00,
+category_revenue,Phones,3818082500.00,
+category_revenue,Fitness,3648597000.00,
+category_revenue,Personal Care,3518033500.00,
+category_revenue,Home Decor,3289578000.00,
+category_revenue,Technology,3020981000.00,
+category_revenue,Makeup,3013922500.00,
+category_revenue,Outdoor,2873363500.00,
+category_revenue,Sportswear,2816603500.00,
+category_revenue,Computers,2810318000.00,
+category_revenue,Accessories,2809430000.00,
+category_revenue,Furniture,2726178000.00,
+category_revenue,Business,2460435500.00,
+category_revenue,Lifestyle,2304143500.00,

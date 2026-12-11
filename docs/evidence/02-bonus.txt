@@ -1,0 +1,38 @@
+# BTVN buổi 2 – Bonus 2.1 (5–10 dòng đầu mỗi query). Bản đầy đủ: 02-bonus-full.txt
+
+-- 2.1.1 Cumulative revenue theo tháng
+         month          |    revenue    | cumulative_revenue 
+------------------------+---------------+--------------------
+ 2026-01-01 00:00:00+00 | 8231711000.00 |      8231711000.00
+ 2026-02-01 00:00:00+00 | 7058655000.00 |     15290366000.00
+ 2026-03-01 00:00:00+00 | 8998721500.00 |     24289087500.00
+ 2026-04-01 00:00:00+00 | 7801828500.00 |     32090916000.00
+ 2026-05-01 00:00:00+00 | 8230727000.00 |     40321643000.00
+ 2026-06-01 00:00:00+00 | 7756301000.00 |     48077944000.00
+(6 rows)
+
+
+-- 2.1.2 Tỷ trọng doanh thu category (%)
+ category_name |    revenue    | revenue_share_pct 
+---------------+---------------+-------------------
+ Skincare      | 5098490000.00 |              9.98
+ Kitchen       | 4447300000.00 |              8.70
+ Phones        | 4047830000.00 |              7.92
+ Fitness       | 3882670000.00 |              7.60
+ Personal Care | 3740240000.00 |              7.32
+ Home Decor    | 3500180000.00 |              6.85
+ Makeup        | 3208420000.00 |              6.28
+ Technology    | 3201250000.00 |              6.26
+
+-- 2.1.3 Customers churn (không có order trong 30 ngày tính từ MAX(order_date)): 438 rows
+ customer_id |       full_name        |    last_order_date     
+-------------+------------------------+------------------------
+ CUS000595   | Richard Gonzalez       | 
+ CUS000048   | Kelly York             | 
+ CUS000500   | Renee Warren           | 
+ CUS000974   | Austin King            | 
+ CUS000769   | Robert Montoya         | 
+ CUS000282   | Joseph Snyder          | 
+ CUS000243   | Jeffery Miles          | 2026-01-09 08:05:00+00
+ CUS000732   | Cesar Cochran          | 2026-01-14 01:56:00+00
+(438 rows)

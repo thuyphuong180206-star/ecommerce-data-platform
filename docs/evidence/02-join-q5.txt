@@ -1,0 +1,15 @@
+# BTVN buổi 2 – Phần 1.3 Q15: đối soát SUM(quantity*unit_price - discount) theo order vs orders.order_total
+# Kết quả: 5000/5000 order MATCH, tổng diff = 0.00 (xem Q15 đầy đủ trong 02-basic-results-full.txt).
+
+ order_id  | order_total | items_total | diff | check_result 
+-----------+-------------+-------------+------+--------------
+ ORD000001 |   700000.00 |   700000.00 | 0.00 | MATCH
+ ORD000002 |  2669000.00 |  2669000.00 | 0.00 | MATCH
+ ORD000003 | 10240000.00 | 10240000.00 | 0.00 | MATCH
+ ORD000004 |   978000.00 |   978000.00 | 0.00 | MATCH
+ ORD000005 | 13361000.00 | 13361000.00 | 0.00 | MATCH
+ ORD000006 | 11477500.00 | 11477500.00 | 0.00 | MATCH
+ ORD000007 | 15210000.00 | 15210000.00 | 0.00 | MATCH
+ ORD000008 |  8254500.00 |  8254500.00 | 0.00 | MATCH
+ ORD000009 | 25430000.00 | 25430000.00 | 0.00 | MATCH
+ ORD000010 |  8073500.00 |  8073500.00 | 0.00 | MATCH

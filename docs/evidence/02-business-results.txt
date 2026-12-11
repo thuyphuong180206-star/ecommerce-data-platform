@@ -1,0 +1,27 @@
+ revenue_2026_07 | orders_2026_07 
+-----------------+----------------
+               0 |              0
+(1 row)
+
+ customer_id |    full_name    | total_spent  
+-------------+-----------------+--------------
+ CUS000575   | Jessica Marquez | 209701000.00
+(1 row)
+
+ category_name | orders 
+---------------+--------
+ Kitchen       |   1046
+ Skincare      |   1039
+ Phones        |    883
+(3 rows)
+
+ aov_all_status 
+----------------
+    12341286.40
+(1 row)
+
+ customers_over_3_orders 
+-------------------------
+                     719
+(1 row)
+
