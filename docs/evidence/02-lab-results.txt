@@ -1,0 +1,129 @@
+# Lab 02 – kết quả chạy 02_exercises_basic.sql
+# Chạy trên PostgreSQL 16 cục bộ (không Docker), nạp data/seed bằng các lệnh \copy của scripts/bootstrap.sh.
+# Chạy lại trên Docker ecommerce-postgres để có minh chứng chính thức.
+
+## 1. Số dòng sau khi nạp seed
+categories|20
+customers|1000
+products|500
+orders|5000
+order_items|12717
+payments|4517
+
+## 2. Kết quả 10 câu hỏi
+       city       | active_customers 
+------------------+------------------
+ Vinh             |              109
+ Bac Ninh         |              107
+ Ho Chi Minh City |              106
+ Hai Phong        |               96
+ Can Tho          |               94
+ Quang Ninh       |               92
+ Da Nang          |               91
+ Hue              |               91
+ Nha Trang        |               88
+ Hanoi            |               82
+(10 rows)
+
+ product_id |    product_name     | unit_price 
+------------+---------------------+------------
+ PRD000073  | Product 073 With    | 7990000.00
+ PRD000268  | Product 268 Stuff   | 7970000.00
+ PRD000412  | Product 412 Yeah    | 7960000.00
+ PRD000297  | Product 297 Cell    | 7950000.00
+ PRD000300  | Product 300 Term    | 7920000.00
+ PRD000072  | Product 072 Thank   | 7900000.00
+ PRD000338  | Product 338 Tonight | 7870000.00
+ PRD000361  | Product 361 Think   | 7860000.00
+ PRD000173  | Product 173 Trade   | 7850000.00
+ PRD000241  | Product 241 Hear    | 7850000.00
+(10 rows)
+
+ order_day  |  status   | orders 
+------------+-----------+--------
+ 2026-01-01 | cancelled |      1
+ 2026-01-01 | completed |     31
+ 2026-01-01 | confirmed |      1
+ 2026-01-01 | shipped   |      2
+ 2026-01-02 | cancelled |      1
+ 2026-01-02 | completed |     21
+ 2026-01-02 | confirmed |      1
+ 2026-01-02 | shipped   |      2
+ 2026-01-03 | cancelled |      3
+ 2026-01-03 | completed |     22
+(10 rows)
+
+         month          | completed_orders |    revenue    |     aov     
+------------------------+------------------+---------------+-------------
+ 2026-01-01 00:00:00+00 |              654 | 8231711000.00 | 12586714.07
+ 2026-02-01 00:00:00+00 |              590 | 7058655000.00 | 11963822.03
+ 2026-03-01 00:00:00+00 |              712 | 8998721500.00 | 12638653.79
+ 2026-04-01 00:00:00+00 |              623 | 7801828500.00 | 12522999.20
+ 2026-05-01 00:00:00+00 |              675 | 8230727000.00 | 12193669.63
+ 2026-06-01 00:00:00+00 |              626 | 7756301000.00 | 12390257.19
+(6 rows)
+
+ category_name |    revenue    
+---------------+---------------
+ Skincare      | 4776238500.00
+ Kitchen       | 4192039000.00
+ Phones        | 3818082500.00
+ Fitness       | 3648597000.00
+ Personal Care | 3518033500.00
+ Home Decor    | 3289578000.00
+ Technology    | 3020981000.00
+ Makeup        | 3013922500.00
+ Outdoor       | 2873363500.00
+ Sportswear    | 2816603500.00
+ Computers     | 2810318000.00
+ Accessories   | 2809430000.00
+ Furniture     | 2726178000.00
+ Business      | 2460435500.00
+ Lifestyle     | 2304143500.00
+(15 rows)
+
+ customer_id |    full_name    |   revenue    
+-------------+-----------------+--------------
+ CUS000736   | Gordon Rogers   | 173654000.00
+ CUS000475   | Carla Lee       | 164104000.00
+ CUS000271   | Cindy Blair     | 150793500.00
+ CUS000568   | Reginald Austin | 150558500.00
+ CUS000646   | Ashley Small    | 150469500.00
+ CUS000304   | Roberto Moon    | 150294000.00
+ CUS000575   | Jessica Marquez | 148920000.00
+ CUS000094   | David Marquez   | 148882000.00
+ CUS000838   | Nicole Clark    | 143993000.00
+ CUS000920   | Linda Ward      | 143088000.00
+(10 rows)
+
+ product_id |      product_name      | total_quantity 
+------------+------------------------+----------------
+ PRD000289  | Product 289 Bag        |             55
+ PRD000185  | Product 185 Left       |             45
+ PRD000375  | Product 375 Commercial |             45
+ PRD000251  | Product 251 True       |             43
+ PRD000309  | Product 309 Ability    |             43
+ PRD000360  | Product 360 Eight      |             43
+ PRD000018  | Product 018 Few        |             42
+ PRD000428  | Product 428 Week       |             41
+ PRD000189  | Product 189 Positive   |             40
+ PRD000226  | Product 226 Life       |             40
+(10 rows)
+
+ payments | success_payments | success_rate_pct 
+----------+------------------+------------------
+     4517 |             4055 |            89.77
+(1 row)
+
+  channel   | completed_orders |    revenue     
+------------+------------------+----------------
+ mobile_app |             1740 | 21663594500.00
+ web        |             1740 | 21452921000.00
+ social     |              400 |  4961428500.00
+(3 rows)
+
+ orders_checked | total_order_amount | total_item_net | total_diff | diff_orders 
+----------------+--------------------+----------------+------------+-------------
+           5000 |     61706432000.00 | 61706432000.00 |       0.00 |           0
+(1 row)
+
