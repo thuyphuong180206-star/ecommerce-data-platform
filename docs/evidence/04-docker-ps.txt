@@ -1,0 +1,2 @@
+CONTAINER ID   IMAGE         COMMAND                  CREATED      STATUS                    PORTS                                         NAMES
+8fb7005bfab3   postgres:16   "docker-entrypoint.s…"   7 days ago   Up 18 seconds (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   ecommerce-postgres

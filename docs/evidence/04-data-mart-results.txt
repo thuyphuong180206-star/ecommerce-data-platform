@@ -1,0 +1,135 @@
+SET
+=== BƯỚC 3a: DDL ===
+NOTICE:  schema "mart" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+=== BƯỚC 3b: Load ===
+INSERT 0 365
+INSERT 0 1000
+INSERT 0 500
+INSERT 0 5
+INSERT 0 5
+INSERT 0 12717
+--- Số dòng sau load ---
+     table_name     | row_count 
+--------------------+-----------
+ dim_date           |       365
+ dim_customer       |      1000
+ dim_product        |       500
+ dim_payment_method |         5
+ dim_order_status   |         5
+ fact_sales         |     12717
+(6 rows)
+
+=== BƯỚC 4.1: KPI theo tháng (đơn completed) ===
+ year_month | orders | customers |    revenue    |     aov     | gross_profit  | margin_pct 
+------------+--------+-----------+---------------+-------------+---------------+------------
+ 2026-01    |    654 |       479 | 8231711000.00 | 12586714.07 | 2072838000.00 |      25.18
+ 2026-02    |    590 |       439 | 7058655000.00 | 11963822.03 | 1777022000.00 |      25.18
+ 2026-03    |    712 |       497 | 8998721500.00 | 12638653.79 | 2241685500.00 |      24.91
+ 2026-04    |    623 |       464 | 7801828500.00 | 12522999.20 | 1882730500.00 |      24.13
+ 2026-05    |    675 |       469 | 8230727000.00 | 12193669.63 | 2072699000.00 |      25.18
+ 2026-06    |    626 |       466 | 7756301000.00 | 12390257.19 | 1917468000.00 |      24.72
+(6 rows)
+
+=== BƯỚC 4.2: Top 10 category theo doanh thu ===
+ category_name | units |    revenue    | gross_profit  
+---------------+-------+---------------+---------------
+ Skincare      |  1217 | 4776238500.00 | 1073309500.00
+ Kitchen       |  1163 | 4192039000.00 |  989665000.00
+ Phones        |   967 | 3818082500.00 | 1098355500.00
+ Fitness       |   819 | 3648597000.00 |  924025000.00
+ Personal Care |   818 | 3518033500.00 |  926885500.00
+ Home Decor    |   978 | 3289578000.00 |  787738000.00
+ Technology    |   962 | 3020981000.00 |  724044000.00
+ Makeup        |   946 | 3013922500.00 |  742667500.00
+ Outdoor       |   879 | 2873363500.00 |  664858500.00
+ Sportswear    |   685 | 2816603500.00 |  751471500.00
+(10 rows)
+
+=== BƯỚC 4.3: Doanh thu theo phương thức thanh toán ===
+ payment_method | method_group | orders |    revenue     | revenue_share_pct 
+----------------+--------------+--------+----------------+-------------------
+ e_wallet       | online       |    887 | 11118834000.00 |             23.13
+ bank_transfer  | online       |    870 | 10943505500.00 |             22.76
+ card           | online       |    874 | 10940254000.00 |             22.76
+ cash           | offline      |    882 | 10387495000.00 |             21.61
+ unknown        | unknown      |    367 |  4687855500.00 |              9.75
+(5 rows)
+
+=== BƯỚC 4.4: Doanh thu theo segment khách hàng & kênh ===
+ customer_segment |  channel   | orders |    revenue     
+------------------+------------+--------+----------------
+ Gold             | mobile_app |    254 |  3159976500.00
+ Gold             | web        |    265 |  3051508500.00
+ Gold             | social     |     52 |   643431500.00
+ Platinum         | mobile_app |     72 |   970116500.00
+ Platinum         | web        |     71 |   890386500.00
+ Platinum         | social     |     12 |   145825500.00
+ Silver           | web        |    407 |  5249894000.00
+ Silver           | mobile_app |    420 |  4914144500.00
+ Silver           | social     |     72 |   811601500.00
+ Standard         | mobile_app |    994 | 12619357000.00
+ Standard         | web        |    997 | 12261132000.00
+ Standard         | social     |    264 |  3360570000.00
+(12 rows)
+
+=== BƯỚC 4.5: Tỷ lệ huỷ đơn theo tháng ===
+ year_month | total_orders | cancelled_orders | cancel_rate_pct 
+------------+--------------+------------------+-----------------
+ 2026-01    |          842 |               44 |            5.23
+ 2026-02    |          793 |               45 |            5.67
+ 2026-03    |          928 |               48 |            5.17
+ 2026-04    |          803 |               44 |            5.48
+ 2026-05    |          839 |               32 |            3.81
+ 2026-06    |          795 |               33 |            4.15
+(6 rows)
+
+=== BƯỚC 5: Đối soát OLTP <-> Data Mart ===
+--- 5.1 Số dòng: core.order_items vs mart.fact_sales ---
+ oltp_rows | mart_rows | result 
+-----------+-----------+--------
+     12717 |     12717 | PASS
+(1 row)
+
+--- 5.2 Số đơn & số khách có đơn ---
+ oltp_orders | mart_orders | oltp_customers | mart_customers | result 
+-------------+-------------+----------------+----------------+--------
+        5000 |        5000 |            994 |            994 | PASS
+(1 row)
+
+--- 5.3 Tổng quantity / gross / discount / net ---
+ side |  qty  |     gross      |   discount    |      net       
+------+-------+----------------+---------------+----------------
+ oltp | 16659 | 65562040000.00 | 3855608000.00 | 61706432000.00
+ mart | 16659 | 65562040000.00 | 3855608000.00 | 61706432000.00
+ PASS |       |                |               |               
+(3 rows)
+
+--- 5.4 Doanh thu completed theo tháng: core.orders.order_total vs mart ---
+ year_month | oltp_revenue  | mart_revenue  | diff | result 
+------------+---------------+---------------+------+--------
+ 2026-01    | 8231711000.00 | 8231711000.00 | 0.00 | PASS
+ 2026-02    | 7058655000.00 | 7058655000.00 | 0.00 | PASS
+ 2026-03    | 8998721500.00 | 8998721500.00 | 0.00 | PASS
+ 2026-04    | 7801828500.00 | 7801828500.00 | 0.00 | PASS
+ 2026-05    | 8230727000.00 | 8230727000.00 | 0.00 | PASS
+ 2026-06    | 7756301000.00 | 7756301000.00 | 0.00 | PASS
+(6 rows)
+
+--- 5.5 Không mất khoá / không lệch theo từng đơn (đếm đơn lệch & item mồ côi) ---
+ orders_mismatch | items_missing_in_mart | items_extra_in_mart | result 
+-----------------+-----------------------+---------------------+--------
+               0 |                     0 |                   0 | PASS
+(1 row)
+

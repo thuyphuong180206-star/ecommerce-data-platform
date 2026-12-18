@@ -1,0 +1,47 @@
+                                           List of relations
+ Schema |        Name        | Type  |  Owner  | Persistence | Access method |    Size    | Description 
+--------+--------------------+-------+---------+-------------+---------------+------------+-------------
+ mart   | dim_customer       | table | de_user | permanent   | heap          | 112 kB     | 
+ mart   | dim_date           | table | de_user | permanent   | heap          | 56 kB      | 
+ mart   | dim_order_status   | table | de_user | permanent   | heap          | 8192 bytes | 
+ mart   | dim_payment_method | table | de_user | permanent   | heap          | 8192 bytes | 
+ mart   | dim_product        | table | de_user | permanent   | heap          | 80 kB      | 
+ mart   | fact_sales         | table | de_user | permanent   | heap          | 1768 kB    | 
+(6 rows)
+
+                                                  Table "mart.fact_sales"
+       Column       |           Type           | Collation | Nullable |                      Default                       
+--------------------+--------------------------+-----------+----------+----------------------------------------------------
+ sales_key          | bigint                   |           | not null | nextval('mart.fact_sales_sales_key_seq'::regclass)
+ order_item_id      | character varying(11)    |           | not null | 
+ order_id           | character varying(9)     |           | not null | 
+ date_key           | integer                  |           | not null | 
+ customer_key       | integer                  |           | not null | 
+ product_key        | integer                  |           | not null | 
+ payment_method_key | integer                  |           | not null | 
+ order_status_key   | integer                  |           | not null | 
+ channel            | character varying(15)    |           | not null | 
+ quantity           | integer                  |           | not null | 
+ unit_price         | numeric(14,2)            |           | not null | 
+ gross_amount       | numeric(16,2)            |           | not null | 
+ discount_amount    | numeric(16,2)            |           | not null | 
+ net_amount         | numeric(16,2)            |           | not null | 
+ cost_amount        | numeric(16,2)            |           | not null | 
+ gross_profit       | numeric(16,2)            |           | not null | 
+ loaded_at          | timestamp with time zone |           | not null | now()
+Indexes:
+    "fact_sales_pkey" PRIMARY KEY, btree (sales_key)
+    "fact_sales_order_item_id_key" UNIQUE CONSTRAINT, btree (order_item_id)
+    "idx_fact_sales_customer" btree (customer_key)
+    "idx_fact_sales_date" btree (date_key)
+    "idx_fact_sales_order" btree (order_id)
+    "idx_fact_sales_product" btree (product_key)
+Check constraints:
+    "fact_sales_quantity_check" CHECK (quantity > 0)
+Foreign-key constraints:
+    "fact_sales_customer_key_fkey" FOREIGN KEY (customer_key) REFERENCES mart.dim_customer(customer_key)
+    "fact_sales_date_key_fkey" FOREIGN KEY (date_key) REFERENCES mart.dim_date(date_key)
+    "fact_sales_order_status_key_fkey" FOREIGN KEY (order_status_key) REFERENCES mart.dim_order_status(order_status_key)
+    "fact_sales_payment_method_key_fkey" FOREIGN KEY (payment_method_key) REFERENCES mart.dim_payment_method(payment_method_key)
+    "fact_sales_product_key_fkey" FOREIGN KEY (product_key) REFERENCES mart.dim_product(product_key)
+
